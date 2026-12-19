@@ -1,11 +1,36 @@
 from collections import Counter
 from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
 import pymupdf
+from pydantic import BaseModel, Field
+
+from backend.gemini_service import (
+    generate_interview_questions,
+    generate_learning_roadmap,
+)
+
+load_dotenv(override=True)
 
 app = FastAPI(title="Career Intelligence Platform API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+        "http://127.0.0.1:3000",
+        "http://localhost:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 CSV_PATH = Path(__file__).resolve().parent.parent / "data" / "job_postings.csv"
 
@@ -22,6 +47,20 @@ FALLBACK_POSTINGS = [
 ]
 
 RESUME_SECTIONS: list[str] = ["education", "project", "projects", "experience", "internship", "skills"]
+
+
+class RoadmapRequest(BaseModel):
+    target_role: str = Field(..., min_length=1)
+    missing_skills: list[str] = Field(default_factory=list)
+    current_skills: list[str] = Field(default_factory=list)
+    duration_weeks: int = Field(default=6, ge=1, le=24)
+
+
+class InterviewQuestionsRequest(BaseModel):
+    target_role: str = Field(..., min_length=1)
+    missing_skills: list[str] = Field(default_factory=list)
+    experience_level: str = Field(default="Fresher / Intern")
+    count: int = Field(default=5, ge=1, le=10)
 
 
 def extract_pdf_text(pdf_bytes: bytes) -> str:
@@ -180,3 +219,23 @@ async def evaluate_profile(
         },
         "recommended_roles": ranked_roles,
     }
+
+
+@app.post("/api/roadmap/generate")
+def roadmap_generate(payload: RoadmapRequest):
+    return generate_learning_roadmap(
+        target_role=payload.target_role,
+        missing_skills=payload.missing_skills,
+        current_skills=payload.current_skills,
+        duration_weeks=payload.duration_weeks,
+    )
+
+
+@app.post("/api/interview/questions")
+def interview_questions(payload: InterviewQuestionsRequest):
+    return generate_interview_questions(
+        target_role=payload.target_role,
+        missing_skills=payload.missing_skills,
+        experience_level=payload.experience_level,
+        count=payload.count,
+    )
