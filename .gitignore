@@ -6,3 +6,10 @@ dist
 .env.*
 !.env.example
 .vite
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+__pycache__/
+*.pyc
+*.db
