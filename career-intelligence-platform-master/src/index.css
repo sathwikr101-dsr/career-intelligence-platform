@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 228 33% 98%;
+    --foreground: 224 30% 14%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 30% 14%;
+    --primary: 244 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 20% 96%;
+    --secondary-foreground: 224 30% 18%;
+    --muted: 225 20% 95%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 244 60% 96%;
+    --accent-foreground: 244 75% 52%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 18% 90%;
+    --input: 225 18% 88%;
+    --ring: 244 75% 59%;
+    --radius: 0.875rem;
+    --success: 152 60% 40%;
+    --warning: 38 92% 50%;
+  }
+
+  .dark {
+    --background: 228 28% 9%;
+    --foreground: 220 20% 96%;
+    --card: 228 24% 13%;
+    --card-foreground: 220 20% 96%;
+    --primary: 244 80% 68%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 18% 18%;
+    --secondary-foreground: 220 20% 96%;
+    --muted: 228 18% 18%;
+    --muted-foreground: 220 12% 65%;
+    --accent: 244 30% 20%;
+    --accent-foreground: 244 80% 75%;
+    --destructive: 0 65% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 228 16% 20%;
+    --input: 228 16% 22%;
+    --ring: 244 80% 68%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    margin: 0;
+    min-width: 320px;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/60;
+  }
+  .dark .glass {
+    @apply bg-white/5 border-white/10;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(225 15% 80%); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(225 15% 68%); }
+.dark ::-webkit-scrollbar-thumb { background: hsl(228 12% 30%); }
+
+/* Recharts tooltip fix */
+.recharts-tooltip-wrapper { outline: none !important; }
