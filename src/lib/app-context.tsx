@@ -23,7 +23,7 @@ type AppContextValue = {
 
 const AppContext = createContext<AppContextValue | null>(null)
 
-const STORAGE_KEY = 'careerpath_app_v1'
+const STORAGE_KEY = 'careerpath_app_v2'
 
 function loadState() {
   try {
@@ -39,7 +39,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const saved = loadState()
   const [user, setUser] = useState<User>(saved?.user || { ...defaultUser, onboarded: true })
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(saved?.isAuthenticated ?? false)
-  const [theme, setTheme] = useState<'light' | 'dark'>(saved?.theme || 'light')
+  const [theme, setTheme] = useState<'light' | 'dark'>(saved?.theme || 'dark')
   const [applications, setApplications] = useState(saved?.applications || defaultApps)
   const [tasks, setTasks] = useState(saved?.tasks || defaultTasks)
   const [roadmap, setRoadmap] = useState(saved?.roadmap || defaultRoadmap)

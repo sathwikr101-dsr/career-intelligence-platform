@@ -48,7 +48,7 @@ export function ChatbotPage() {
     {
       id: 'm1',
       role: 'assistant',
-      content: `Hi ${user.firstName}! I’m your CareerPath AI coach. I can help you plan your learning, improve your resume, prepare for interviews, and find the right roles. What’s on your mind?`,
+      content: `Hi ${user.firstName}! I’m your CareerTech.AI coach. I can help you plan your learning, improve your resume, prepare for interviews, and find the right roles. What’s on your mind?`,
       time: now(),
     },
   ])
@@ -78,7 +78,7 @@ export function ChatbotPage() {
   }
 
   const reset = () => {
-    setMessages([{ id: 'm1', role: 'assistant', content: `Hi ${user.firstName}! I’m your CareerPath AI coach. How can I help you today?`, time: now() }])
+    setMessages([{ id: 'm1', role: 'assistant', content: `Hi ${user.firstName}! I’m your CareerTech.AI coach. How can I help you today?`, time: now() }])
     setInput('')
   }
 
@@ -107,10 +107,10 @@ export function ChatbotPage() {
                 )}
                 <div className={cn('max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-3', m.role === 'user' ? 'bg-primary text-primary-foreground rounded-br-md' : 'bg-muted/70 text-foreground rounded-bl-md')}>
                   <p className="whitespace-pre-wrap text-sm leading-relaxed">{m.content}</p>
-                  <p className={cn('mt-1.5 text-[10px]', m.role === 'user' ? 'text-indigo-200' : 'text-muted-foreground')}>{m.time}</p>
+                  <p className={cn('mt-1.5 text-[10px]', m.role === 'user' ? 'text-primary-foreground/70' : 'text-muted-foreground')}>{m.time}</p>
                 </div>
                 {m.role === 'user' && (
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-200 text-slate-600 dark:bg-white/10 dark:text-slate-300"><User className="h-4 w-4" /></div>
+                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.08] text-muted-foreground"><User className="h-4 w-4" /></div>
                 )}
               </div>
             ))}
@@ -119,9 +119,9 @@ export function ChatbotPage() {
                 <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"><Bot className="h-4 w-4" /></div>
                 <div className="rounded-2xl rounded-bl-md bg-muted/70 px-4 py-3">
                   <div className="flex gap-1.5">
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400 [animation-delay:0ms]" />
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400 [animation-delay:150ms]" />
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-slate-400 [animation-delay:300ms]" />
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-primary/70 [animation-delay:0ms]" />
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-primary/70 [animation-delay:150ms]" />
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-primary/70 [animation-delay:300ms]" />
                   </div>
                 </div>
               </div>
@@ -167,7 +167,7 @@ export function ChatbotPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-to-br from-indigo-50 to-violet-50 border-indigo-100 dark:from-indigo-500/10 dark:to-violet-500/10 dark:border-indigo-500/10">
+          <Card className="bg-gradient-to-br from-primary/10 to-amber-400/5 border-primary/20 dark:from-primary/10 dark:to-amber-400/5 dark:border-primary/20">
             <CardContent className="p-5">
               <p className="text-sm font-semibold text-foreground">Your context</p>
               <div className="mt-3 space-y-2 text-sm">

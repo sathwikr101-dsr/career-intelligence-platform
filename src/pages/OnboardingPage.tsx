@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, CheckCircle2, GraduationCap, Sparkles, Target, Wrench } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, GraduationCap, Target, Wrench } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { useApp } from '@/lib/app-context'
 import { cn } from '@/lib/utils'
+import { Brand } from '@/components/layout/Brand'
 
 const steps = [
   { id: 'basics', title: 'Your basics', icon: GraduationCap },
@@ -63,15 +64,14 @@ export function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFF] dark:bg-background">
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+    <div className="relative min-h-screen overflow-hidden bg-background">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-grid opacity-[0.14]" />
+        <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
+      </div>
+      <div className="relative mx-auto max-w-4xl px-4 py-8 sm:px-6">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <span className="text-lg font-bold tracking-tight">CareerPath AI</span>
-          </div>
+          <Brand />
           <button onClick={() => navigate('/app/dashboard')} className="text-sm font-medium text-muted-foreground hover:text-foreground">
             Skip for now
           </button>
@@ -90,9 +90,9 @@ export function OnboardingPage() {
                 const done = i < step
                 const active = i === step
                 return (
-                  <div key={s.id} className={cn('flex items-center gap-3 rounded-xl px-3 py-3 transition', active ? 'bg-primary/8' : '')}>
+                  <div key={s.id} className={cn('flex items-center gap-3 rounded-xl px-3 py-3 transition', active ? 'bg-primary/10' : '')}>
                     <div className={cn('flex h-9 w-9 items-center justify-center rounded-xl border text-sm font-semibold',
-                      done ? 'bg-emerald-500 border-emerald-500 text-white' : active ? 'bg-primary text-white border-primary' : 'bg-white border-border text-muted-foreground dark:bg-white/5')}>
+                      done ? 'bg-emerald-500 border-emerald-500 text-white' : active ? 'bg-primary text-primary-foreground border-primary' : 'bg-white border-border text-muted-foreground dark:bg-white/5')}>
                       {done ? <CheckCircle2 className="h-5 w-5" /> : <Icon className="h-4 w-4" />}
                     </div>
                     <div>
@@ -106,7 +106,7 @@ export function OnboardingPage() {
           </div>
 
           {/* Form card */}
-          <div className="rounded-3xl border border-border bg-white p-6 shadow-card sm:p-8 dark:bg-card">
+          <div className="rounded-3xl border border-border/80 bg-card/80 p-6 shadow-panel backdrop-blur-sm sm:p-8">
             <div className="mb-6">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Step {step + 1} / {steps.length}</p>
               <h2 className="mt-2 text-xl font-bold text-foreground">{steps[step].title}</h2>

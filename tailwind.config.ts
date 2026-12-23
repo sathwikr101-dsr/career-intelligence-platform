@@ -7,6 +7,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'Cambria', 'serif'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -38,6 +39,10 @@ export default {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
         },
+        cream: {
+          DEFAULT: '#f3ead8',
+          foreground: '#132033',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -45,17 +50,29 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       boxShadow: {
-        soft: '0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03)',
-        card: '0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.04)',
+        soft: '0 2px 10px rgba(0, 0, 0, 0.18)',
+        card: '0 12px 34px rgba(0, 0, 0, 0.28)',
+        panel: '0 28px 90px rgba(0, 0, 0, 0.45)',
+        glow: '0 0 42px rgba(244, 124, 92, 0.22)',
       },
       keyframes: {
         'fade-up': {
           from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
+        'pulse-glow': {
+          '0%, 100%': { opacity: '0.55' },
+          '50%': { opacity: '1' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-6px)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.45s ease-out both',
+        'pulse-glow': 'pulse-glow 4s ease-in-out infinite',
+        float: 'float 6s ease-in-out infinite',
       },
     },
   },

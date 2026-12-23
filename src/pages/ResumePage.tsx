@@ -41,8 +41,8 @@ export function ResumePage() {
             </CardHeader>
             <CardContent>
               <div className="flex gap-2 rounded-xl bg-muted p-1 mb-5">
-                <button onClick={() => setTab('upload')} className={cn('flex-1 rounded-lg px-3 py-2 text-sm font-medium transition', tab === 'upload' ? 'bg-white shadow-sm text-foreground dark:bg-card' : 'text-muted-foreground hover:text-foreground')}>Upload file</button>
-                <button onClick={() => setTab('paste')} className={cn('flex-1 rounded-lg px-3 py-2 text-sm font-medium transition', tab === 'paste' ? 'bg-white shadow-sm text-foreground dark:bg-card' : 'text-muted-foreground hover:text-foreground')}>Paste text</button>
+                <button onClick={() => setTab('upload')} className={cn('flex-1 rounded-lg px-3 py-2 text-sm font-medium transition', tab === 'upload' ? 'bg-white shadow-sm text-foreground dark:bg-primary/15 dark:text-primary' : 'text-muted-foreground hover:text-foreground')}>Upload file</button>
+                <button onClick={() => setTab('paste')} className={cn('flex-1 rounded-lg px-3 py-2 text-sm font-medium transition', tab === 'paste' ? 'bg-white shadow-sm text-foreground dark:bg-primary/15 dark:text-primary' : 'text-muted-foreground hover:text-foreground')}>Paste text</button>
               </div>
 
               {tab === 'upload' ? (
@@ -67,7 +67,7 @@ export function ResumePage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-to-br from-indigo-50 to-violet-50 border-indigo-100 dark:from-indigo-500/10 dark:to-violet-500/10 dark:border-indigo-500/10">
+          <Card className="bg-gradient-to-br from-primary/10 to-amber-400/5 border-primary/20 dark:from-primary/10 dark:to-amber-400/5 dark:border-primary/20">
             <CardContent className="p-6">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Sparkles className="h-5 w-5" /></div>
@@ -112,8 +112,8 @@ export function ResumePage() {
                   <div className="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-center">
                     <div className="relative mx-auto h-36 w-36">
                       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
-                        <circle cx="60" cy="60" r="52" fill="none" stroke="#eef2ff" strokeWidth="12" />
-                        <circle cx="60" cy="60" r="52" fill="none" stroke="#6366f1" strokeWidth="12" strokeLinecap="round" strokeDasharray={`${(resumeAnalysis.overallScore / 100) * 327} 327`} />
+                        <circle cx="60" cy="60" r="52" fill="none" stroke="#263047" strokeWidth="12" />
+                        <circle cx="60" cy="60" r="52" fill="none" stroke="#f47c5c" strokeWidth="12" strokeLinecap="round" strokeDasharray={`${(resumeAnalysis.overallScore / 100) * 327} 327`} />
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center">
                         <span className="text-3xl font-bold text-foreground">{resumeAnalysis.overallScore}</span>
@@ -127,7 +127,7 @@ export function ResumePage() {
                       </div>
                       <div>
                         <div className="mb-1.5 flex justify-between text-sm"><span className="text-muted-foreground">ATS compatibility</span><span className="font-semibold text-foreground">{resumeAnalysis.atsScore}/100</span></div>
-                        <Progress value={resumeAnalysis.atsScore} className="h-2" indicatorClassName="bg-violet-500" />
+                        <Progress value={resumeAnalysis.atsScore} className="h-2" indicatorClassName="bg-amber-400" />
                       </div>
                       <p className="text-sm text-muted-foreground">Your resume is in good shape. A few targeted improvements can make it much stronger for ATS and recruiters.</p>
                     </div>

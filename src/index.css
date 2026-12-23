@@ -4,46 +4,48 @@
 
 @layer base {
   :root {
-    --background: 228 33% 98%;
-    --foreground: 224 30% 14%;
+    /* Warm cream light variant (optional toggle) */
+    --background: 36 30% 96%;
+    --foreground: 222 35% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 224 30% 14%;
-    --primary: 244 75% 59%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 240 20% 96%;
-    --secondary-foreground: 224 30% 18%;
-    --muted: 225 20% 95%;
-    --muted-foreground: 220 10% 46%;
-    --accent: 244 60% 96%;
-    --accent-foreground: 244 75% 52%;
-    --destructive: 0 72% 55%;
+    --card-foreground: 222 35% 12%;
+    --primary: 12 82% 60%;
+    --primary-foreground: 222 40% 9%;
+    --secondary: 32 28% 91%;
+    --secondary-foreground: 222 30% 16%;
+    --muted: 32 22% 91%;
+    --muted-foreground: 220 12% 42%;
+    --accent: 14 70% 93%;
+    --accent-foreground: 12 78% 44%;
+    --destructive: 0 72% 52%;
     --destructive-foreground: 0 0% 100%;
-    --border: 225 18% 90%;
-    --input: 225 18% 88%;
-    --ring: 244 75% 59%;
-    --radius: 0.875rem;
+    --border: 30 18% 85%;
+    --input: 30 18% 82%;
+    --ring: 12 82% 60%;
+    --radius: 1rem;
     --success: 152 60% 40%;
     --warning: 38 92% 50%;
   }
 
   .dark {
-    --background: 228 28% 9%;
-    --foreground: 220 20% 96%;
-    --card: 228 24% 13%;
-    --card-foreground: 220 20% 96%;
-    --primary: 244 80% 68%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 228 18% 18%;
-    --secondary-foreground: 220 20% 96%;
-    --muted: 228 18% 18%;
-    --muted-foreground: 220 12% 65%;
-    --accent: 244 30% 20%;
-    --accent-foreground: 244 80% 75%;
-    --destructive: 0 65% 52%;
+    /* Career Intelligence Command Center — deep navy + coral */
+    --background: 222 48% 6%;
+    --foreground: 210 32% 95%;
+    --card: 221 36% 11%;
+    --card-foreground: 210 32% 95%;
+    --primary: 12 86% 64%;
+    --primary-foreground: 222 48% 8%;
+    --secondary: 220 26% 16%;
+    --secondary-foreground: 210 28% 92%;
+    --muted: 220 25% 15%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 14 48% 17%;
+    --accent-foreground: 14 92% 74%;
+    --destructive: 0 68% 56%;
     --destructive-foreground: 0 0% 100%;
-    --border: 228 16% 20%;
-    --input: 228 16% 22%;
-    --ring: 244 80% 68%;
+    --border: 220 22% 20%;
+    --input: 220 22% 23%;
+    --ring: 12 86% 64%;
   }
 
   * {
@@ -52,12 +54,22 @@
 
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
     margin: 0;
     min-width: 320px;
+    background-image:
+      radial-gradient(ellipse 60% 50% at 88% -5%, hsl(12 86% 60% / 0.10), transparent 62%),
+      radial-gradient(ellipse 55% 50% at -5% 105%, hsl(22 85% 55% / 0.08), transparent 62%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, Cambria, serif;
+    letter-spacing: -0.01em;
   }
 
   #root {
@@ -73,16 +85,61 @@
     @apply bg-white/70 backdrop-blur-xl border border-white/60;
   }
   .dark .glass {
-    @apply bg-white/5 border-white/10;
+    @apply bg-white/[0.04] border-white/10;
+  }
+  .panel {
+    @apply rounded-[28px] border border-border/80 bg-card/40 backdrop-blur-xl;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.45);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.28) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.28) 1px, transparent 1px);
+    background-size: 46px 46px;
+  }
+  .bg-dots {
+    background-image: radial-gradient(hsl(210 30% 80% / 0.16) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .text-gradient-coral {
+    background-image: linear-gradient(100deg, #ff9b7a 0%, #f47c5c 45%, #f2b56b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, hsl(12 86% 64% / 0.35), transparent 35%, transparent 70%, hsl(38 80% 62% / 0.18));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
   }
 }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: hsl(225 15% 80%); border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: hsl(225 15% 68%); }
-.dark ::-webkit-scrollbar-thumb { background: hsl(228 12% 30%); }
+::-webkit-scrollbar-thumb { background: hsl(220 18% 26%); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(12 70% 55%); }
 
 /* Recharts tooltip fix */
 .recharts-tooltip-wrapper { outline: none !important; }
+.recharts-default-tooltip {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 14px !important;
+  color: hsl(var(--foreground)) !important;
+}
+.recharts-tooltip-label,
+.recharts-tooltip-item { color: hsl(var(--foreground)) !important; }

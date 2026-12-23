@@ -48,7 +48,7 @@ export function ProfilePage() {
                   <Avatar className="h-24 w-24">
                     <AvatarFallback className="text-2xl">{initials(form.name)}</AvatarFallback>
                   </Avatar>
-                  <button className="absolute bottom-0 right-0 inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white shadow-md hover:bg-primary/90">
+                  <button className="absolute bottom-0 right-0 inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md hover:bg-primary/90">
                     <Camera className="h-4 w-4" />
                   </button>
                 </div>
@@ -136,7 +136,7 @@ export function ProfilePage() {
           <Card>
             <CardHeader>
               <CardTitle>Preferences</CardTitle>
-              <CardDescription>Customize how CareerPath AI works for you.</CardDescription>
+              <CardDescription>Customize how CareerTech.AI works for you.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="flex items-center justify-between gap-4">

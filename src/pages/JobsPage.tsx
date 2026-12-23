@@ -60,7 +60,7 @@ export function JobsPage() {
   return (
     <div className="space-y-6 animate-fade-up">
       {/* Top banner */}
-      <Card className="border-indigo-100 bg-gradient-to-r from-indigo-50 to-violet-50 dark:from-indigo-500/10 dark:to-violet-500/10 dark:border-indigo-500/10">
+      <Card className="border-primary/20 bg-gradient-to-r from-primary/10 to-amber-400/5 dark:from-primary/10 dark:to-amber-400/5 dark:border-primary/20">
         <CardContent className="p-5 sm:p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-4">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Sparkles className="h-5 w-5" /></div>
@@ -140,7 +140,7 @@ export function JobsPage() {
                       </div>
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {job.skills.map((s) => (
-                          <span key={s} className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:bg-white/10 dark:text-slate-300">{s}</span>
+                          <span key={s} className="rounded-md bg-white/[0.06] px-2 py-0.5 text-[11px] font-medium text-muted-foreground">{s}</span>
                         ))}
                       </div>
                     </div>

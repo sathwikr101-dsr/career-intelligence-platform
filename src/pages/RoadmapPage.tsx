@@ -71,11 +71,11 @@ export function RoadmapPage() {
             </div>
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
               <div className="flex items-center gap-3 rounded-xl bg-muted/50 p-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300"><Calendar className="h-4 w-4" /></div>
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15 text-primary"><Calendar className="h-4 w-4" /></div>
                 <div><p className="text-xs text-muted-foreground">Timeline</p><p className="text-sm font-semibold text-foreground">12 weeks</p></div>
               </div>
               <div className="flex items-center gap-3 rounded-xl bg-muted/50 p-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-100 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300"><Flag className="h-4 w-4" /></div>
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-amber-400/15 text-amber-300"><Flag className="h-4 w-4" /></div>
                 <div><p className="text-xs text-muted-foreground">Target role</p><p className="text-sm font-semibold text-foreground">SDE</p></div>
               </div>
               <div className="flex items-center gap-3 rounded-xl bg-muted/50 p-3">
@@ -86,7 +86,7 @@ export function RoadmapPage() {
           </CardContent>
         </Card>
 
-        <Card className="bg-gradient-to-br from-indigo-50 to-violet-50 dark:from-indigo-500/10 dark:to-violet-500/10 border-indigo-100 dark:border-indigo-500/10">
+        <Card className="bg-gradient-to-br from-primary/10 to-amber-400/5 dark:from-primary/10 dark:to-amber-400/5 border-primary/20 dark:border-primary/20">
           <CardContent className="p-6">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Sparkles className="h-5 w-5" /></div>
             <h3 className="mt-4 text-lg font-semibold text-foreground">Focus for this week</h3>
@@ -126,7 +126,7 @@ export function RoadmapPage() {
                   <div className="flex items-start gap-3">
                     <div className={cn('mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold',
                       phase.status === 'completed' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
-                      : phase.status === 'in-progress' ? 'bg-primary text-white' : 'bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-400')}>
+                      : phase.status === 'in-progress' ? 'bg-primary text-primary-foreground' : 'bg-white/[0.06] text-muted-foreground')}>
                       {phase.status === 'completed' ? <CheckCircle2 className="h-4 w-4" /> : idx + 1}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -171,16 +171,16 @@ export function RoadmapPage() {
             <div className="space-y-3">
               {active.tasks.map((task) => (
                 <label key={task.id} className={cn('flex cursor-pointer items-start gap-4 rounded-2xl border p-4 transition', task.done ? 'border-emerald-200 bg-emerald-50/40 dark:border-emerald-500/20 dark:bg-emerald-500/5' : 'border-border hover:bg-muted/40')}>
-                  <input type="checkbox" checked={task.done} onChange={() => toggleTask(active.id, task.id)} className="mt-1 h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary" />
+                  <input type="checkbox" checked={task.done} onChange={() => toggleTask(active.id, task.id)} className="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary" />
                   <div className="flex-1 min-w-0">
                     <p className={cn('text-sm font-semibold', task.done ? 'text-muted-foreground line-through' : 'text-foreground')}>{task.title}</p>
                     <p className="mt-1 text-xs text-muted-foreground">{task.kind}</p>
                   </div>
                   <span className={cn('rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide',
-                    task.kind === 'Project' ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300'
-                    : task.kind === 'Course' ? 'bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300'
+                    task.kind === 'Project' ? 'bg-amber-400/15 text-amber-300'
+                    : task.kind === 'Course' ? 'bg-primary/15 text-primary'
                     : task.kind === 'Practice' ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
-                    : 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300')}>
+                    : 'bg-white/[0.06] text-muted-foreground')}>
                     {task.kind}
                   </span>
                 </label>

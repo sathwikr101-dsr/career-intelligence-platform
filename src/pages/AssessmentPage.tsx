@@ -77,10 +77,10 @@ export function AssessmentPage() {
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <RadarChart data={skillRadar}>
-                    <PolarGrid stroke="#e9eaf2" />
+                    <PolarGrid stroke="#2a3447" />
                     <PolarAngleAxis dataKey="skill" tick={{ fontSize: 11, fill: '#6b7280' }} />
-                    <Radar name="You" dataKey="current" stroke="#6366f1" fill="#6366f1" fillOpacity={0.25} />
-                    <Radar name="Target" dataKey="target" stroke="#a5b4fc" fill="#a5b4fc" fillOpacity={0.1} />
+                    <Radar name="You" dataKey="current" stroke="#f47c5c" fill="#f47c5c" fillOpacity={0.25} />
+                    <Radar name="Target" dataKey="target" stroke="#f2b56b" fill="#f2b56b" fillOpacity={0.1} />
                     <Tooltip />
                   </RadarChart>
                 </ResponsiveContainer>
@@ -185,7 +185,7 @@ export function AssessmentPage() {
                     active ? 'border-primary bg-primary/5 ring-1 ring-primary' : 'border-border bg-white hover:border-primary/30 hover:bg-muted/40 dark:bg-white/5',
                   )}
                 >
-                  <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-full border', active ? 'border-primary bg-primary' : 'border-slate-300 bg-white dark:bg-transparent')}>
+                  <span className={cn('flex h-5 w-5 shrink-0 items-center justify-center rounded-full border', active ? 'border-primary bg-primary' : 'border-border bg-white dark:bg-transparent')}>
                     {active && <span className="h-2 w-2 rounded-full bg-white" />}
                   </span>
                   <span className={cn('text-sm font-medium', active ? 'text-foreground' : 'text-muted-foreground')}>{opt.label}</span>

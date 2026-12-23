@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, BarChart3, BookOpen, Briefcase, CheckCircle2, MessageSquare, Sparkles, Star, Target } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useApp } from '@/lib/app-context'
-import { cn } from '@/lib/utils'
+import { Brand } from '@/components/layout/Brand'
 
 const features = [
   { icon: Target, title: 'AI Career Assessment', desc: 'Understand your strengths, gaps, and readiness with a smart, personalized assessment.' },
@@ -38,9 +38,16 @@ const steps = [
 ]
 
 const testimonials = [
-  { name: 'Rahul Mehta', role: 'SDE at Razorpay', quote: 'CareerPath AI showed me exactly what I was missing. The roadmap kept me focused and I landed my first SDE role in 2 months.', avatar: 'RM' },
+  { name: 'Rahul Mehta', role: 'SDE at Razorpay', quote: 'CareerTech.AI showed me exactly what I was missing. The roadmap kept me focused and I landed my first SDE role in 2 months.', avatar: 'RM' },
   { name: 'Sneha Kapoor', role: 'Frontend Engineer', quote: 'The resume analyzer and job matching were spot on. It felt like having a personal career coach.', avatar: 'SK' },
   { name: 'Arjun Nair', role: 'Data Analyst at Swiggy', quote: 'I loved how clear the skill gap analysis was. No fluff — just a plan that actually worked.', avatar: 'AN' },
+]
+
+const readinessRows = [
+  { label: 'Technical Skills', value: 76, bar: 'from-[#ff9b7a] to-[#f47c5c]' },
+  { label: 'Projects & Portfolio', value: 68, bar: 'from-[#f2b56b] to-[#e89b4f]' },
+  { label: 'Aptitude', value: 81, bar: 'from-[#ffb08f] to-[#f47c5c]' },
+  { label: 'Communication', value: 64, bar: 'from-[#f2b56b] to-[#f47c5c]' },
 ]
 
 export function LandingPage() {
@@ -48,20 +55,24 @@ export function LandingPage() {
   const { isAuthenticated } = useApp()
 
   return (
-    <div className="min-h-screen bg-[#FAFAFF] text-foreground dark:bg-background">
+    <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
+      {/* Ambient background */}
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-0 bg-grid opacity-[0.18]" />
+        <div className="absolute -top-40 right-[-8%] h-[520px] w-[520px] rounded-full bg-primary/15 blur-3xl" />
+        <div className="absolute bottom-[10%] left-[-10%] h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" />
+      </div>
+
       {/* Nav */}
-      <header className="sticky top-0 z-40 border-b border-border/60 bg-white/80 backdrop-blur-xl dark:bg-background/80">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link to="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <span className="text-lg font-bold tracking-tight">CareerPath AI</span>
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-[#070d18]/80 backdrop-blur-xl">
+        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+          <Link to="/" className="flex items-center">
+            <Brand />
           </Link>
           <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex">
-            <a href="#features" className="hover:text-foreground transition">Features</a>
-            <a href="#how" className="hover:text-foreground transition">How it works</a>
-            <a href="#stories" className="hover:text-foreground transition">Stories</a>
+            <a href="#features" className="transition hover:text-foreground">Features</a>
+            <a href="#how" className="transition hover:text-foreground">How it works</a>
+            <a href="#stories" className="transition hover:text-foreground">Stories</a>
           </nav>
           <div className="flex items-center gap-2">
             {isAuthenticated ? (
@@ -77,36 +88,33 @@ export function LandingPage() {
       </header>
 
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-24 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-indigo-200/50 blur-3xl" />
-          <div className="absolute top-40 right-[10%] h-72 w-72 rounded-full bg-violet-200/40 blur-3xl" />
-          <div className="absolute -bottom-10 left-[10%] h-72 w-72 rounded-full bg-sky-200/40 blur-3xl" />
-        </div>
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-24">
+      <section className="relative">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-24">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-primary">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
               <Sparkles className="h-3.5 w-3.5" />
               Your AI-powered career companion
             </div>
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl text-balance">
-              Build the career you <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">actually want.</span>
+            <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance">
+              AI-Powered Career Clarity.
+              <br />
+              <span className="text-gradient-coral">Smarter Moves. Stronger Futures.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-              CareerPath AI helps you understand your strengths, close skill gaps, and discover the right opportunities — with a personalized plan built just for you.
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              CareerTech.AI helps you understand your strengths, close skill gaps, and discover the right opportunities — with a personalized plan built just for you.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button size="lg" onClick={() => navigate('/register')} className="h-12 px-7 text-base">
                 Start for free <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button size="lg" variant="outline" onClick={() => navigate('/login')} className="h-12 px-7 text-base bg-white/70">
+              <Button size="lg" variant="outline" onClick={() => navigate('/login')} className="h-12 border-border/80 bg-white/[0.03] px-7 text-base">
                 I have an account
               </Button>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-600">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-muted-foreground">
               {['Personalized roadmap', 'Smart job matches', 'AI resume feedback'].map((t) => (
                 <span key={t} className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500" /> {t}
+                  <CheckCircle2 className="h-4 w-4 text-primary" /> {t}
                 </span>
               ))}
             </div>
@@ -114,49 +122,46 @@ export function LandingPage() {
 
           {/* Hero visual */}
           <div className="relative mx-auto w-full max-w-xl">
-            <div className="rounded-3xl border border-white/80 bg-white/80 p-5 shadow-[0_20px_60px_rgba(79,70,229,0.12)] backdrop-blur-xl dark:bg-card/80 dark:border-border">
+            <div className="card-glow relative rounded-[28px] border border-border/80 bg-card/80 p-5 shadow-panel backdrop-blur-xl sm:p-6">
               <div className="flex items-center justify-between border-b border-border/70 pb-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Your readiness</p>
-                  <p className="mt-1 text-2xl font-bold text-foreground">72% <span className="text-sm font-medium text-emerald-600">+6% this month</span></p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Your readiness</p>
+                  <p className="mt-1 font-display text-3xl font-semibold text-foreground">
+                    72% <span className="font-sans text-xs font-semibold text-primary">+6% this month</span>
+                  </p>
                 </div>
-                <div className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">On track</div>
+                <div className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">On track</div>
               </div>
-              <div className="mt-4 space-y-3">
-                {[
-                  { label: 'Technical Skills', v: 76, c: 'bg-indigo-500' },
-                  { label: 'Projects & Portfolio', v: 68, c: 'bg-violet-500' },
-                  { label: 'Aptitude', v: 81, c: 'bg-sky-500' },
-                  { label: 'Communication', v: 64, c: 'bg-amber-400' },
-                ].map((r) => (
+              <div className="mt-5 space-y-3.5">
+                {readinessRows.map((r) => (
                   <div key={r.label}>
                     <div className="mb-1.5 flex items-center justify-between text-xs">
-                      <span className="font-medium text-slate-600">{r.label}</span>
-                      <span className="font-semibold text-slate-800">{r.v}%</span>
+                      <span className="font-medium text-muted-foreground">{r.label}</span>
+                      <span className="font-semibold text-foreground">{r.value}%</span>
                     </div>
-                    <div className="h-2 rounded-full bg-slate-100">
-                      <div className={cn(`h-2 rounded-full ${r.c}`)} style={{ width: `${r.v}%` }} />
+                    <div className="h-2 rounded-full bg-white/[0.06]">
+                      <div className={`h-2 rounded-full bg-gradient-to-r ${r.bar}`} style={{ width: `${r.value}%` }} />
                     </div>
                   </div>
                 ))}
               </div>
               <div className="mt-5 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-indigo-50/70 p-4">
-                  <p className="text-xs font-medium text-muted-foreground">Top match</p>
-                  <p className="mt-1 font-semibold text-foreground">SDE @ Razorpay</p>
+                <div className="rounded-2xl border border-[#f3ead8] bg-[#f3ead8] p-4 text-[#132033]">
+                  <p className="text-[11px] font-semibold text-[#5b5548]">Top match</p>
+                  <p className="mt-1 font-display text-lg font-semibold leading-tight text-[#101827]">SDE @ Razorpay</p>
                   <p className="mt-1 text-sm font-bold text-primary">92% match</p>
                 </div>
-                <div className="rounded-2xl bg-violet-50/70 p-4">
-                  <p className="text-xs font-medium text-muted-foreground">Next task</p>
-                  <p className="mt-1 font-semibold text-foreground">Solve 5 DSA problems</p>
-                  <p className="mt-1 text-sm font-medium text-amber-600">Due today</p>
+                <div className="rounded-2xl border border-border/80 bg-white/[0.03] p-4">
+                  <p className="text-[11px] font-semibold text-muted-foreground">Next task</p>
+                  <p className="mt-1 font-display text-lg font-semibold leading-tight text-foreground">Solve 5 DSA problems</p>
+                  <p className="mt-1 text-sm font-medium text-primary">Due today</p>
                 </div>
               </div>
             </div>
             {/* floating badge */}
-            <div className="absolute -left-4 -bottom-4 hidden rounded-2xl border border-border bg-white p-4 shadow-card sm:block">
+            <div className="absolute -bottom-5 -left-4 hidden rounded-2xl border border-border/80 bg-card/95 p-4 shadow-panel backdrop-blur-xl sm:block">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-primary">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
                 <div>
@@ -170,31 +175,35 @@ export function LandingPage() {
       </section>
 
       {/* Social proof */}
-      <section className="border-y border-border/60 bg-white/60 py-8 dark:bg-transparent">
+      <section className="relative border-y border-border/60 bg-white/[0.02] py-8">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-4 text-sm font-medium text-muted-foreground sm:px-6">
-          <span className="text-slate-500">Trusted by students aiming for</span>
+          <span>Trusted by students aiming for</span>
           {['Google', 'Microsoft', 'Razorpay', 'Swiggy', 'Freshworks', 'Atlassian'].map((c) => (
-            <span key={c} className="font-semibold tracking-tight text-slate-400">{c}</span>
+            <span key={c} className="font-display text-lg font-semibold tracking-tight text-foreground/45">{c}</span>
           ))}
         </div>
       </section>
 
       {/* Features */}
-      <section id="features" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <section id="features" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Everything you need</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl text-balance">One platform for your entire career journey</h2>
-          <p className="mt-4 text-lg text-muted-foreground">From self-discovery to job offer — CareerPath AI guides you at every step.</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Everything you need</p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl text-balance">
+            One platform for your entire career journey
+          </h2>
+          <p className="mt-4 text-base text-muted-foreground sm:text-lg">
+            From self-discovery to job offer — CareerTech.AI guides you at every step.
+          </p>
         </div>
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => {
             const Icon = f.icon
             return (
-              <div key={f.title} className="group rounded-2xl border border-border bg-white p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-card dark:bg-card">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-white">
+              <div key={f.title} className="group relative overflow-hidden rounded-2xl border border-border/80 bg-card/70 p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-glow">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">{f.title}</h3>
+                <h3 className="mt-4 font-display text-xl font-semibold text-foreground">{f.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.desc}</p>
               </div>
             )
@@ -203,17 +212,19 @@ export function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section id="how" className="bg-white/70 py-20 dark:bg-transparent border-y border-border/60">
+      <section id="how" className="relative border-y border-border/60 bg-white/[0.02] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">How it works</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">Simple. Personal. Effective.</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">How it works</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              Simple. Personal. Effective.
+            </h2>
           </div>
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
             {steps.map((s) => (
-              <div key={s.num} className="relative rounded-2xl border border-border bg-white p-7 shadow-soft dark:bg-card">
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">{s.num}</span>
-                <h3 className="mt-5 text-xl font-semibold text-foreground">{s.title}</h3>
+              <div key={s.num} className="relative overflow-hidden rounded-2xl border border-border/80 bg-card/70 p-7 shadow-soft">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary font-display text-sm font-bold text-primary-foreground">{s.num}</span>
+                <h3 className="mt-5 font-display text-xl font-semibold text-foreground">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
               </div>
             ))}
@@ -222,20 +233,20 @@ export function LandingPage() {
       </section>
 
       {/* Testimonials */}
-      <section id="stories" className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
+      <section id="stories" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Success stories</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl">Built for ambitious students</h2>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">Success stories</p>
+          <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">Built for ambitious students</h2>
         </div>
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
           {testimonials.map((t) => (
-            <div key={t.name} className="rounded-2xl border border-border bg-white p-6 shadow-soft dark:bg-card">
+            <div key={t.name} className="rounded-2xl border border-border/80 bg-card/70 p-6 shadow-soft">
               <div className="flex gap-1 text-amber-400">
                 {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="h-4 w-4 fill-current" />)}
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">“{t.quote}”</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">“{t.quote}”</p>
               <div className="mt-5 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">{t.avatar}</div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary">{t.avatar}</div>
                 <div>
                   <p className="text-sm font-semibold text-foreground">{t.name}</p>
                   <p className="text-xs text-muted-foreground">{t.role}</p>
@@ -247,27 +258,29 @@ export function LandingPage() {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 to-violet-600 px-8 py-14 text-center text-white shadow-[0_20px_60px_rgba(79,70,229,0.35)]">
-          <div className="pointer-events-none absolute -top-10 -right-10 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-10 -left-10 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
-          <h2 className="relative text-3xl font-bold tracking-tight sm:text-4xl">Ready to take control of your career?</h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-indigo-100">Join thousands of students using CareerPath AI to get job-ready with clarity and confidence.</p>
+      <section className="relative mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+        <div className="card-glow relative overflow-hidden rounded-[28px] border border-primary/20 bg-gradient-to-br from-[#1b2234] via-[#121a2b] to-[#1e1720] px-6 py-14 text-center shadow-panel sm:px-8">
+          <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl" />
+          <p className="relative text-xs font-semibold uppercase tracking-[0.24em] text-primary">Start your next chapter</p>
+          <h2 className="relative mt-3 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Ready to take control of your career?
+          </h2>
+          <p className="relative mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Join thousands of students using CareerTech.AI to get job-ready with clarity and confidence.
+          </p>
           <div className="relative mt-8 flex justify-center">
-            <Button size="lg" variant="secondary" onClick={() => navigate('/register')} className="h-12 px-8 text-base text-indigo-700 hover:bg-white">
+            <Button size="lg" onClick={() => navigate('/register')} className="h-12 px-8 text-base">
               Create your free account <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-border/70 bg-white/60 py-10 dark:bg-transparent">
+      <footer className="relative border-t border-border/70 bg-[#070d18]/60 py-10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground sm:flex-row sm:px-6">
-          <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="h-4 w-4" /></div>
-            <span className="font-semibold text-foreground">CareerPath AI</span>
-          </div>
-          <p>© {new Date().getFullYear()} CareerPath AI. Built to help you grow.</p>
+          <Brand markClassName="h-7 w-7" textClassName="text-[15px]" />
+          <p>© {new Date().getFullYear()} CareerTech.AI. Built to help you grow.</p>
           <div className="flex gap-5">
             <a href="#features" className="hover:text-foreground">Features</a>
             <a href="#how" className="hover:text-foreground">How it works</a>
@@ -278,5 +291,3 @@ export function LandingPage() {
     </div>
   )
 }
-
-

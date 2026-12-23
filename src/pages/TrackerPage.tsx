@@ -10,9 +10,9 @@ import { cn } from '@/lib/utils'
 type Status = 'saved' | 'applied' | 'interview' | 'offer' | 'rejected'
 
 const columns: { key: Status; label: string; color: string; dot: string }[] = [
-  { key: 'saved', label: 'Saved', color: 'bg-slate-50 dark:bg-white/5', dot: 'bg-slate-400' },
-  { key: 'applied', label: 'Applied', color: 'bg-indigo-50/50 dark:bg-indigo-500/5', dot: 'bg-indigo-500' },
-  { key: 'interview', label: 'Interview', color: 'bg-violet-50/50 dark:bg-violet-500/5', dot: 'bg-violet-500' },
+  { key: 'saved', label: 'Saved', color: 'bg-white/[0.02]', dot: 'bg-slate-400' },
+  { key: 'applied', label: 'Applied', color: 'bg-primary/[0.04]', dot: 'bg-primary' },
+  { key: 'interview', label: 'Interview', color: 'bg-amber-400/[0.04]', dot: 'bg-amber-400' },
   { key: 'offer', label: 'Offer', color: 'bg-emerald-50/50 dark:bg-emerald-500/5', dot: 'bg-emerald-500' },
   { key: 'rejected', label: 'Rejected', color: 'bg-rose-50/40 dark:bg-rose-500/5', dot: 'bg-rose-400' },
 ]
@@ -91,8 +91,8 @@ export function TrackerPage() {
             </div>
             <div className="flex items-center gap-2">
               <div className="flex rounded-xl bg-muted p-1">
-                <button onClick={() => setView('board')} className={cn('rounded-lg px-3 py-1.5 text-sm font-medium transition', view === 'board' ? 'bg-white shadow-sm text-foreground dark:bg-card' : 'text-muted-foreground')}>Board</button>
-                <button onClick={() => setView('list')} className={cn('rounded-lg px-3 py-1.5 text-sm font-medium transition', view === 'list' ? 'bg-white shadow-sm text-foreground dark:bg-card' : 'text-muted-foreground')}>List</button>
+                <button onClick={() => setView('board')} className={cn('rounded-lg px-3 py-1.5 text-sm font-medium transition', view === 'board' ? 'bg-white shadow-sm text-foreground dark:bg-primary/15 dark:text-primary' : 'text-muted-foreground')}>Board</button>
+                <button onClick={() => setView('list')} className={cn('rounded-lg px-3 py-1.5 text-sm font-medium transition', view === 'list' ? 'bg-white shadow-sm text-foreground dark:bg-primary/15 dark:text-primary' : 'text-muted-foreground')}>List</button>
               </div>
               <Button onClick={() => setShowAdd((s) => !s)}><Plus className="h-4 w-4" /> Add application</Button>
             </div>
